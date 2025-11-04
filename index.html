@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Paskibra Indonesia - Angkatan 16 Foka PKS Skensa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- Ikon Font Awesome untuk tampilan mewah -->
+    <style>
+        /* Reset dan Font Mewah */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling untuk seluruh halaman */
+        }
+        body {
+            font-family: 'Poppins', sans-serif; /* Font premium */
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); /* Gradien mewah ungu gelap */
+            color: #e0e0e0;
+            line-height: 1.8;
+            overflow-x: hidden;
+            animation: backgroundShift 10s ease-in-out infinite alternate; /* Animasi background */
+        }
+        @keyframes backgroundShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Navbar Mewah - Sejajar Rata Tengah */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 200;
+            border-bottom: 2px solid gold;
+            animation: slideDown 1s ease-out;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center; /* Sejajar rata tengah */
+            align-items: center;
+            gap: 30px;
+        }
+        nav ul li a {
+            color: gold;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.2);
+        }
+        nav ul li a:hover {
+            background: gold;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Header Mewah dengan Logo */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            top: 80px; /* Offset untuk navbar */
+            border-bottom: 2px solid gold;
+            animation: slideDown 1s ease-out 0.5s both;
+        }
+        header .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        header .logos img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        header .logos img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        header h1 {
+            font-size: 3em;
+            color: gold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.3em;
+            color: #f0f0f0;
+            font-style: italic;
+        }
+
+        /* Section Mewah */
+        section {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1.5s ease-out;
+            margin-top: 120px; /* Offset untuk header */
+        }
+        section h2 {
+            color: gold;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        section p {
+            color: #f0f0f0;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        section .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        section .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        section .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Container Utama dengan Efek Mewah */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        /* Form Posting Mewah */
+        .post-form {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(138, 43, 226, 0.1)); /* Gradien emas-ungu */
+            border-radius: 15px;
+            border: 1px solid gold;
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .post-form:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        .post-form h2 {
+            margin-bottom: 20px;
+            color: gold;
+            text-align: center;
+            font-weight: 600;
+        }
+        .post-form input, .post-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1.1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .post-form input:focus, .post-form textarea:focus {
+            border-color: gold;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            outline: none;
+        }
+        .post-form button {
+            background: linear-gradient(135deg, gold, #ff8c00);
+            color: #000;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        .post-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Postingan Mewah */
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+        .post {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            animation: fadeIn 0.8s ease-out;
+        }
+        .post:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .post h3 {
+            color: gold;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .post p {
+            margin-bottom: 15px;
+            color: #f0f0f0;
+        }
+        .post .author {
+            font-weight: bold;
+            color: #ff8c00;
+        }
+        .post .date {
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        /* Footer Mewah dengan Angkatan 16 Foka PKS Skensa */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            text-align: center;
+            margin-top: 60px;
+            box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.5);
+            border-top: 2px solid gold;
+            animation: slideUp 1s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        footer .org-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        footer .org-logos img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        footer .org-logos img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        footer .angkatan-info {
+            margin-bottom: 20px;
+            color: gold;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        footer p {
+            color: #ccc;
+            font-size: 1.1em;
+        }
+
+        /* Responsivitas Mewah */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            header h1 {
+                font-size: 2.2em;
+            }
+            header .logos {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            .posts {
+                grid-template-columns: 1fr;
+            }
+            .org-logos {
+                flex-direction: column;
+            }
+        }
+
+        /* Loading Animation untuk Postingan Baru */
+        .loading {
+            display: none;
+            text-align: center;
+            color: gold;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#tentang-kami">Tentang Kami</a></li>
+            <li><a href="#jadwal-latihan">Jadwal Latihan</a></li>
+            <li><a href="#foto-bar-seangkatan">Fotbar Seangkatan</a></li>
+            <li><a href="#tentang-angkatan-16">Tentang Angkatan 16</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="logos">
+            <img src="https://1.bp.blogspot.com/-3WO3YWn2YDQ/XYahQEuSe_I/AAAAAAAACrM/2SjMdckbna8MQyk8dlxYCiS-4myDfRovQCLcBGAsYHQ/s640/smk-negeri-1-pasuruan.png" alt="Logo SMKN 1 Pasuruan">
+            <img src="https://yt3.googleusercontent.com/ytc/AIdro_nU-3uwCd88TNfU1L3HOLc_6_-Uhx5xKcZyGcYJpoF1eA=s900-c-k-c0x00ffffff-no-rj" alt="Logo Foka PKS Skensa">
+        </div>
+        <h1><i class=""></i> FOKA PKS SKENSA ANGKATAN (16) <i class=""></i></h1>
+        <p>Tempat Mewah untuk Berbagi Pengalaman dan Inspirasi Paskibra - Angkatan 16 Foka PKS Skensa</p>
+    </header>
+
+    <section id="tentang-kami">
+        <h2><i class="fas fa-info-circle"></i> Tentang Kami</h2>
+        <p>Kami adalah Anggota Paskibra Angkatan 16 Foka PKS Skensa dari SMKN 1 Pasuruan. Forum ini dibuat untuk berbagi pengalaman, tips, dan inspirasi dalam kegiatan Paskibra. Mari bersama-sama membangun semangat kebangsaan!</p>
+    </section>
+
+    <section id="jadwal-latihan">
+        <h2><i class="fas fa-calendar-alt"></i> Jadwal Latihan</h2>
+        <p>Jadwal latihan rutin kami:</p>
+        <ul>
+           
+            <li><strong>Sabtu:</strong> Latihan Wajib pukul 14.20 - 17.00</li>
+        </ul>
+        <p>Tempat: Lapangan SMKN 1 Pasuruan. Jangan lupa bawa topi dan uang kas yaaaa, Anggota lengkap!!!</p>
+    </section>
+
+    <section id="foto-bar-seangkatan">
+        <h2><i class=""></i>Fotbar Seangkatan</h2>
+        <p>Galeri foto kenangan Angkatan 16 Foka PKS Skensa:</p>
+        <div class="gallery">
+            <img src="Gambar WhatsApp 2025-11-04 pukul 07.01.11_5bfc8b8c.jpg" alt="Foto 1">
+            <img src="kobar.jpg" alt="Foto 2">
+            <img src="https://via.placeholder.com/300x200/FFD700/000?text=Foto3" alt="Foto 3">
+            <img src="https://via.placeholder.com/300x200/FFD700/000?text=Foto4" alt="Foto 4">
+        </div>
+    </section>
+
+    <section id="tentang-angkatan-16">
+        <h2><i class="fas fa-star"></i> Tentang Angkatan 16</h2>
+        <p>Angkatan 16 Foka PKS Skensa adalah generasi muda yang penuh semangat dan dedikasi. Kami terdiri dari siswa-siswi SMKN 1 Pasuruan yang berkomitmen untuk menjaga tradisi Paskibra. Dengan motto "Bersatu, Tangguh, dan Bermartabat", kami siap menghadapi tantangan dan berkontribusi untuk bangsa.</p>
+        <p>Fokus kami adalah pada latihan intensif, solidaritas antaranggota, dan partisipasi dalam acara nasional
